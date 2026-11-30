@@ -109,6 +109,7 @@ static int usbdev_parse_N(struct spndev* dev, union spndev_event* evt);
 static int usbdev_setcallback(struct spndev* dev, spndev_callback callback);
 static void usbdev_setled(struct spndev* dev, int led);
 static int usbdev_getled(struct spndev* dev);
+static void usbdev_calibrate(struct spndev* dev);
 static inline void usbdev_parsebuttons(const struct spndev* dev, union spndev_event* evt, const unsigned char* report);
 static inline void checkrange(const struct spndev* dev, const int val, int i);
 static void SpacePilotLCDSetBl(struct spndev* dev, int state);
@@ -297,6 +298,7 @@ static int usbdev_init(struct spndev* dev, const unsigned type)
     dev->setcallback = usbdev_setcallback;
     dev->getled = usbdev_getled;
     dev->setled = usbdev_setled;
+    dev->calibrate = usbdev_calibrate;
     if((dev->usb_vendor == devinfo[5].vid) && (dev->usb_product == devinfo[5].pid)) {   // ToDo: The constant 5 here is an ugly hack
         /* The device is a SpacePilot USB. Connect the LCD support functions. */
         dev->setlcdbl = SpacePilotLCDSetBl;
@@ -484,6 +486,12 @@ static void usbdev_setled(struct spndev *dev, int led)
 static int usbdev_getled(struct spndev *dev)
 {
     return dev->led;
+}
+
+static void usbdev_calibrate(struct spndev* dev)
+{
+    const unsigned char calibrate_report[2] = { 7, 0 };
+    hid_send_feature_report((hid_device*)dev->handle, calibrate_report, sizeof(calibrate_report));
 }
 
 static inline void usbdev_parsebuttons(const struct spndev* dev, union spndev_event* evt, const unsigned char *report) {

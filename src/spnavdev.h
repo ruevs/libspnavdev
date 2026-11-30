@@ -93,6 +93,8 @@ int spndev_process(struct spndev *dev, union spndev_event *ev);
 int spndev_set_led(struct spndev *dev, int state);
 int spndev_get_led(struct spndev *dev);
 
+int spndev_calibrate(struct spndev* dev);
+
 /* axis == -1: set all deadzones */
 int spndev_set_deadzone(struct spndev *dev, int axis, int dead);
 int spndev_get_deadzone(struct spndev *dev, int axis);

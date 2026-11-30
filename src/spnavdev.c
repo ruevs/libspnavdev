@@ -170,6 +170,15 @@ int spndev_get_led(struct spndev *dev)
 	return dev->getled(dev);
 }
 
+int spndev_calibrate(struct spndev* dev)
+{
+	if (!dev->calibrate) {
+		return -1;
+	}
+	dev->calibrate(dev);
+	return 0;
+}
+
 /* axis == -1: set all deadzones */
 int spndev_set_deadzone(struct spndev *dev, int axis, int dead)
 {

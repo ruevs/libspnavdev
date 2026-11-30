@@ -53,6 +53,10 @@ int main(int argc, char **argv)
 					led = !led;
 				}
 
+				if (ev.bn.press && (0 == ev.bn.num)) {
+					/* spndev_calibrate(dev); */ /* Recalibrates the "cap". */
+				}
+
 				break;
 
 			default:

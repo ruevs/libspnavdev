@@ -105,6 +105,7 @@ int spndev_ser_open(struct spndev *dev, const char *devstr)
 	dev->setcallback = 0;
 	dev->setled = 0;
 	dev->getled = 0;
+	dev->calibrate = 0;
 	dev->setlcdbl = 0;
 	dev->getlcdbl = 0;
 	dev->writelcd = 0;

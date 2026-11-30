@@ -53,6 +53,8 @@ struct spndev {
 	void (*setled)(struct spndev*, int led);
 	int (*getled)(struct spndev*);
 
+	void (*calibrate)(struct spndev*);
+
 	void (*setlcdbl)(struct spndev *, int bl);
 	int (*getlcdbl)(struct spndev *);
 

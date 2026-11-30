@@ -36,6 +36,10 @@ void usercallback(union spndev_event ev, void* uptr) {
 			led = !led;
 		}
 
+		if (ev.bn.press && (0 == ev.bn.num)) {
+			/* spndev_calibrate(dev); */ /* Recalibrates the "cap". */
+		}
+
 		break;
 
 	default:
